@@ -1,32 +1,49 @@
-import { runMoA } from "./moa/runMoA.js";
+import { resolvePanel, crossReview } from "@agents/harness";
 import { EQUITY_PRESET } from "./presets.js";
 
-const argv = process.argv.slice(2);
-const equityMode = argv[0] === "--equity";
-const question = (equityMode ? argv.slice(1) : argv).join(" ").trim();
+for (const envPath of ["../../.env", ".env"]) {
+  try {
+    process.loadEnvFile(envPath);
+  } catch {
+    // no .env at this path — try the next, then fall back to the shell environment
+  }
+}
+
+const question = process.argv
+  .slice(2)
+  .filter((arg) => arg !== "--")
+  .join(" ")
+  .trim();
 
 if (!question) {
-  console.error('usage: npm run agent -- [--equity] "<question>"');
+  console.error('usage: pnpm --filter @agents/equity-research agent -- "<ticker or question>"');
   process.exit(1);
 }
 
-const result = await runMoA(question, {
-  system: equityMode ? EQUITY_PRESET : undefined,
+const panel = resolvePanel();
+if (panel.length === 0) {
+  console.error("No models available. Set OPENROUTER_API_KEY (get one at https://openrouter.ai/keys) in .env or your shell.");
+  process.exit(1);
+}
+
+console.error(`panel: ${panel.map((model) => `${model.label}(${model.modelId})`).join(", ")}`);
+
+const result = await crossReview(panel, question, {
+  proposerSystem: EQUITY_PRESET,
+  maxOutputTokens: 8000,
   onEvent: (event) => {
     switch (event.type) {
-      case "panel_start":
-        console.error(`panel: ${event.models.join(", ")}`);
-        break;
-      case "candidate":
+      case "propose":
         console.error(`  · answered: ${event.modelLabel}`);
         break;
       case "review":
         console.error(`  · reviewed: ${event.reviewerLabel}`);
         break;
-      case "synthesize_start":
+      case "synthesize":
         console.error(`synthesizing with ${event.synthesizer}`);
         break;
-      case "done":
+      case "error":
+        console.error(`  ! ${event.modelLabel} failed: ${event.message}`);
         break;
     }
   },
