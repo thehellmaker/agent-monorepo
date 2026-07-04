@@ -40,3 +40,13 @@ Curated for the pattern this repo builds: *same question → multiple LLMs → c
 
 > Links verified directly for the architecture, jury, and failure-mode papers; the building-block
 > IDs are standard but search the title on arXiv if a link 404s.
+
+## Domain-specific (Equity Research / Financial Agents)
+
+See the dedicated survey: `equity-research-literature-survey.md`
+
+Key highlights to read alongside the general list:
+- FinRobot (multi-layer CoT for equity: Data → Concept → Thesis)
+- AlphaAgents (role agents + debate + risk profiles for stock selection)
+- TradingAgents (analyst roles + bull/bear + risk mgmt; hybrid structured comms)
+- Practical repos: FinRobot equity module, ai-investment-agent (LangGraph)

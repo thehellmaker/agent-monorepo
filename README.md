@@ -25,8 +25,11 @@ question ─┬─> claude   ─> Answer A ─┐
 Design is grounded in the multi-LLM literature (Mixture-of-Agents, multi-agent
 debate, LLM-as-jury, and the known failure modes — sycophancy, consensus-over-correctness,
 identity bias). **Currently in the paper-research phase** — the cross-review engine
-and app structure will firm up as the reading settles. See `docs/` (to be added) for
-the reading list and design decisions.
+and app structure will firm up as the reading settles.
+
+See:
+- `docs/reading-list.md` — general MoA / multi-LLM papers
+- `docs/equity-research-literature-survey.md` — equity/finance-specific agent literature (FinRobot, AlphaAgents, etc.) + architectural patterns and gaps relative to current implementation.
 
 ## Setup
 

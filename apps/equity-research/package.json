@@ -2,19 +2,14 @@
   "name": "@agents/equity-research",
   "version": "0.1.0",
   "type": "module",
-  "description": "Ask several LLMs the same question, have them critique each other's answers anonymously, then synthesize — a Mixture-of-Agents cross-review harness.",
-  "license": "MIT",
-  "author": "thehellmaker",
+  "description": "Equity investment research agent — grounded, cross-reviewed analysis built on @agents/harness.",
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",
     "agent": "tsx src/cli.ts"
   },
   "dependencies": {
-    "@ai-sdk/anthropic": "^4.0.8",
-    "@ai-sdk/google": "^4.0.8",
-    "@ai-sdk/openai": "^4.0.7",
-    "ai": "^7.0.15"
+    "@agents/harness": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^26.1.0",

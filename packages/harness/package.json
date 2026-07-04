@@ -1,0 +1,22 @@
+{
+  "name": "@agents/harness",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Custom agent harness: provider-diverse model calls, evidence-grounded tools/agents, anonymized cross-review, typed pipeline, numeric verifier.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "types": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@openrouter/ai-sdk-provider": "^2.10.0",
+    "ai": "^7.0.15",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.0",
+    "typescript": "^6.0.3"
+  }
+}
